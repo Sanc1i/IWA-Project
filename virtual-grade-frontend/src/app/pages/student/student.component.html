@@ -1,0 +1,35 @@
+<div class="grades-page-container">
+  <h2>Your Grades</h2>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="studentGrades.length > 0" class="grades-container">
+    <div *ngFor="let subjectName of uniqueSubjectNames()" class="subject-card">
+      <h3>{{ subjectName }}</h3>
+      <p class="average-grade">
+        Average Grade:
+        <strong>{{ getAverageGradeForSubject(subjectName) | number: '1.2-2' }}</strong>
+      </p>
+      <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Grade</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let grade of getGradesForSubject(subjectName)">
+            <td>{{ grade.value }}</td>
+            <td>{{ grade.description || 'N/A' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p *ngIf="studentGrades.length === 0 && !error" class="no-grades-available">
+    No grades available yet.
+  </p>
+</div>

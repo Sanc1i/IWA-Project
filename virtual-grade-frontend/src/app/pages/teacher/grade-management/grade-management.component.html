@@ -1,0 +1,128 @@
+<div class="container">
+  <h1>Grade Management</h1>
+
+  <p *ngIf="message" class="message"
+    [ngClass]="{'success': message.includes('success'), 'error': !message.includes('success')}">
+    {{ message }}
+  </p>
+
+  <!-- Filter Controls -->
+  <div class="card">
+    <h3>Filter & Sort Students</h3>
+    <div class="filter-controls">
+      <input [(ngModel)]="columnFilter" (input)="onColumnFilterChange()" placeholder="Filter by student name"
+        class="input-field" />
+
+      <div class="sort-group">
+        <label for="sortSelect">Sort by:</label>
+        <select id="sortSelect" [(ngModel)]="sortOption" (change)="onSortChange()" class="select-field">
+          <option value="alphabetic">A-Z (Alphabetic)</option>
+          <option value="reverse-alphabetic">Z-A (Reverse Alphabetic)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student List -->
+  <div class="card">
+    <h3>Students ({{ filteredStudents.length }})</h3>
+
+    <div *ngIf="filteredStudents.length === 0" class="no-results">
+      No students available or matching your filters.
+    </div>
+
+    <div *ngFor="let student of filteredStudents" class="student-card">
+      <!-- Student Header -->
+      <div class="student-header" (click)="toggleStudentGrades(student.id!)">
+        <div class="student-info">
+          <h4>{{ student.name }}</h4>
+          <p class="subjects-list">
+            Subjects:
+            <span *ngIf="!student.subjects || student.subjects.length === 0" class="no-subjects">
+              None assigned
+            </span>
+            <span *ngFor="let subject of student.subjects; let last = last" class="subject-tag">
+              {{ subject.name }}{{ !last ? ', ' : '' }}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Expanded Grades Section -->
+      <div *ngIf="isStudentExpanded(student.id!)" class="grades-section">
+        <div *ngIf="!student.subjects || student.subjects.length === 0" class="no-grades">
+          No subjects assigned - cannot add grades.
+        </div>
+
+        <div *ngFor="let subject of student.subjects" class="subject-grades">
+          <div class="subject-header">
+            <h5>{{ subject.name }}</h5>
+            <div class="subject-stats">
+              <span class="average-grade">
+                Avg: {{
+                student.name != null && subject.name != null
+                ? getAverageGrade(student.name, subject.name)
+                : 'No grades'
+                }}
+              </span>
+              <button (click)="subject.id != null && handleSubjectSelectionForGrade(student, subject.id)"
+                class="btn btn-add-grade">
+                + Add Grade
+              </button>
+            </div>
+          </div>
+
+          <div class="grades-list">
+            <ng-container *ngIf="student.id != null && subject.id != null">
+              <div *ngFor="let grade of getSubjectGrades(student.name, subject.name)" class="grade-item"
+                [ngClass]="getGradeColor(grade.value)">
+                <div class="grade-content">
+                  <span class="grade-value">{{ grade.value }}</span>
+                  <span *ngIf="grade.description" class="grade-description">
+                    {{ grade.description }}
+                  </span>
+                </div>
+                <button *ngIf="grade.id" (click)="deleteGrade(grade.id)" class="btn btn-delete-grade"
+                  title="Delete grade">
+                  ✕
+                </button>
+              </div>
+            </ng-container>
+            <div
+              *ngIf="student.name != null && subject.name != null && getSubjectGrades(student.name, subject.name).length === 0"
+              class="no-grades">
+              No grades recorded for this subject.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Grade Modal -->
+  <div *ngIf="showAddGradeForm" class="modal-overlay" (click)="closeAddGradeForm()">
+    <div class="modal-content card" (click)="$event.stopPropagation()">
+      <h3>Add Grade</h3>
+      <p class="modal-subtitle">
+        Student: <strong>{{ selectedStudentForGrade?.name }}</strong><br>
+        Subject: <strong>{{ selectedSubjectForGrade?.name }}</strong>
+      </p>
+
+      <div class="form-group">
+        <label for="gradeValue">Grade (1-5):</label>
+        <input id="gradeValue" type="number" [(ngModel)]="newGradeValue" min="1" max="5" class="input-field" />
+      </div>
+
+      <div class="form-group">
+        <label for="gradeDescription">Description (Optional):</label>
+        <textarea id="gradeDescription" [(ngModel)]="newGradeDescription"
+          placeholder="Add a description for the grade..." rows="3" class="input-field"></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button (click)="submitGrade()" class="btn btn-primary">Submit Grade</button>
+        <button (click)="closeAddGradeForm()" class="btn btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

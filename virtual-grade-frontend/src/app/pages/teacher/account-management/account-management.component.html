@@ -1,0 +1,95 @@
+<div class="container">
+  <h1>Account and Profile Management</h1>
+
+  <p *ngIf="message" class="message">{{ message }}</p>
+  <p *ngIf="errorMessage" class="message error-message">{{ errorMessage }}</p>
+
+  <div class="card">
+    <h3>Create New User Account</h3>
+    <form (ngSubmit)="createAccount()" class="form-grid">
+      <div class="form-group">
+        <label for="newEmail">Email:</label>
+        <input id="newEmail" [(ngModel)]="newEmail" name="newEmail" type="email" required class="input-field" />
+      </div>
+
+      <div class="form-group">
+        <label for="newPassword">Password:</label>
+        <input id="newPassword" [(ngModel)]="newPassword" name="newPassword" type="password" required class="input-field" />
+      </div>
+
+      <div class="form-group">
+        <label for="newName">Profile Name (e.g., Student's Name):</label>
+        <input id="newName" [(ngModel)]="newName" name="newName" required class="input-field" />
+      </div>
+
+      <div class="form-group">
+        <label for="newRole">Role:</label>
+        <select id="newRole" [(ngModel)]="newRole" name="newRole" required class="select-field">
+          <option value="STUDENT">Student</option>
+          <option value="TEACHER">Teacher</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary form-full-width">Create Account</button>
+      <br>
+      <br>
+    </form>
+  </div>
+
+  <hr />
+
+  <div class="two-column-layout">
+    <div class="list-column">
+      <div class="card">
+        <h3>Students</h3>
+        <p *ngIf="students.length === 0 && !errorMessage">No students found...</p>
+        <table *ngIf="students.length > 0" class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Email</th>
+              <th>Name</th>
+              <th></th> </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let student of students">
+              <td>{{ student.id }}</td>
+              <td>{{ student.user?.email }}</td>
+              <td>{{ student.name }}</td>
+              <td class="action-cell"> <button (click)="deleteStudent(student.id, student.user?.email)" class="btn btn-danger btn-small">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Teachers</h3>
+        <p *ngIf="teachers.length === 0 && !errorMessage">No teachers found...</p>
+        <table *ngIf="teachers.length > 0" class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Email</th>
+              <th>Name</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let teacher of teachers">
+              <td>{{ teacher.id }}</td>
+              <td>{{ teacher.user?.email }}</td>
+              <td>{{ teacher.name }}</td>
+              <td class="action-cell">
+                <button
+                  *ngIf="teacher.user?.email !== loggedInUserEmail"  (click)="deleteTeacher(teacher.id, teacher.user?.username)"
+                  class="btn btn-danger btn-small">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

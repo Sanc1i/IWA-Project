@@ -1,0 +1,55 @@
+<div class="container">
+  <h1>Subject Management</h1>
+
+  <p *ngIf="message" class="message">{{ message }}</p>
+
+  <div class="card">
+    <h3>Create New Subject</h3>
+    <input [(ngModel)]="newSubjectName" placeholder="Subject Name" class="input-field" />
+    <button (click)="createSubject()" class="btn btn-primary">Create Subject</button>
+  </div>
+
+  <div class="card">
+    <h3>Assign Student to Subject</h3>
+    <select [(ngModel)]="selectedSubjectId" class="select-field">
+      <option [value]="null" disabled selected>Select Subject</option>
+      <option *ngFor="let subject of subjects" [value]="subject.id">{{ subject.name }}</option>
+    </select>
+
+    <select [(ngModel)]="selectedStudentId" class="select-field">
+      <option [value]="null" disabled selected>Select Student</option>
+      <option *ngFor="let student of students" [value]="student.id">{{ student.name }}</option>
+    </select>
+    <button (click)="assignStudent()" class="btn btn-secondary">Assign Students</button>
+  </div>
+
+  <div class="card">
+    <h3>Assign Teacher to Subject</h3>
+    <select [(ngModel)]="selectedSubjectId" class="select-field">
+      <option [value]="null" disabled selected>Select Subject</option>
+      <option *ngFor="let subject of subjects" [value]="subject.id">{{ subject.name }}</option>
+    </select>
+
+    <select [(ngModel)]="selectedTeacherId" class="select-field">
+      <option [value]="null" disabled selected>Select Teacher</option>
+      <option *ngFor="let teacher of teachers" [value]="teacher.id">{{ teacher.name }}</option>
+    </select>
+    <button (click)="assignTeacher()" class="btn btn-secondary">Assign Teacher</button>
+  </div>
+
+  <div class="card">
+    <h3>All Subjects</h3>
+    <ul class="subject-list">
+      <li *ngIf="subjects.length === 0">No subjects available.</li>
+      <li *ngFor="let subject of subjects">
+        <strong>{{ subject.name }}</strong>
+        <p>
+          Teacher:
+          <span *ngIf="!subject.teacher">None assigned</span>
+          <span *ngIf="subject.teacher">{{ subject.teacher.name }}</span>
+        </p>
+        <button (click)="deleteSubject(subject.id)" class="btn btn-danger btn-small">Delete</button>
+      </li>
+    </ul>
+  </div>
+</div>

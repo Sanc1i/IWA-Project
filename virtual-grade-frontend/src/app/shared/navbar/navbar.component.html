@@ -1,0 +1,30 @@
+<nav *ngIf="isLoggedIn" class="navbar">
+  <div class="left-menu">
+    <ng-container *ngIf="role === 'TEACHER'">
+      <div class="tabs">
+        <button 
+          (click)="selectTab('grades')" 
+          [class.active]="activeTab === 'grades'">
+          📋 Grades
+        </button>
+        <button 
+          (click)="selectTab('accounts')" 
+          [class.active]="activeTab === 'accounts'">
+          👤 Manage Accounts
+        </button>
+        <button 
+          (click)="selectTab('subjects')" 
+          [class.active]="activeTab === 'subjects'">
+          📚 Subjects
+        </button>
+      </div>
+    </ng-container>
+
+    <ng-container *ngIf="role === 'STUDENT'">
+    </ng-container>
+  </div>
+
+  <button (click)="logout()" class="logout-button">
+    Logout
+  </button>
+</nav>

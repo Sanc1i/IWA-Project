@@ -1,0 +1,15 @@
+<hr />
+<!-- Grades -->
+<div *ngIf="activeTab === 'grades'">
+  <app-grade-management></app-grade-management>
+</div>
+
+<!-- Accounts -->
+<div *ngIf="activeTab === 'accounts'">
+  <app-account-management></app-account-management>
+</div>
+
+<!-- Subjects -->
+<div *ngIf="activeTab === 'subjects'">
+  <app-subject-management></app-subject-management>
+</div>
